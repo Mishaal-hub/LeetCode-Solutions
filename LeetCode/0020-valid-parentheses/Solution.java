@@ -1,22 +1,28 @@
 class Solution {
     public boolean isValid(String s) {
-        char a[]=new char[s.length()];
-        int t=-1;
-        for(int i=0;i<a.length;i++){
-           char c=s.charAt(i);
-           if(c=='('||c=='['||c=='{'){
-            a[++t] = c;
-           }
-        else{
-            if(t==-1){
-                return false;
+        char st[]=new char[s.length()];
+        int top=-1;
+        for(int i=0;i<s.length();i++){
+            char c=s.charAt(i);
+            if(c=='('||c=='{'||c=='['){
+               // ++top;
+                st[++top]=c;
+                
             }
-            char l=a[t--];
-            if(c==')' && l!='(' || c==']' && l!='[' || c=='}' && l!='{' ){
+            else{
+               if(top==-1){
                 return false;
+               }
+               char ch=st[top--];
+               if(c==')'&&ch!='('||c==']'&&ch!='['||c=='}'&&ch!='{'){
+                return false;
+               }
             }
         }
-        }
-        return t==-1;
+        return top==-1;
     }
 }
+
+// Synced seamlessly with LeetHub Pro
+// Pro features: https://bit.ly/leethubpro | Free version: https://bit.ly/leethubv4
+// Get it here: https://chromewebstore.google.com/detail/bcilpkkbokcopmabingnndookdogmbna
