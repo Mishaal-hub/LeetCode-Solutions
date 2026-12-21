@@ -1,36 +1,42 @@
 class Solution {
+    int i = 0;
+
     public String decodeString(String s) {
-        Stack<Integer> numstk=new Stack<>();
-        Stack<String> strstk=new Stack<>();
-        for(int i=0;i<s.length();i++){
-            char c=s.charAt(i);
-            if(c>=48&&c<=57){
-                int num=0;
-                while(i<s.length()&&s.charAt(i)>=48&&s.charAt(i)<=57){
-                    num=num*10+(int)(s.charAt(i)-'0');
+        return solve(s);
+    }
+
+    public String solve(String s) {
+        StringBuilder res = new StringBuilder();
+
+        while (i < s.length() && s.charAt(i) != ']') {
+
+            char ch = s.charAt(i);
+
+            if (ch >= '0' && ch <= '9') {
+                int num = 0;
+
+                while (i < s.length() && Character.isDigit(s.charAt(i))) {
+                    num = num * 10 + (s.charAt(i) - '0');
                     i++;
                 }
-                i--;
-                numstk.push(num);
-            }
-            else if(c!=']') strstk.push(c+"");
-            else{
-                String str="";
-                while (!strstk.peek().equals("[")) {
-                    str = strstk.pop() + str;
+
+                i++; // Skip '['
+
+                String str = solve(s);
+
+                i++; // Skip ']'
+
+                while (num-- > 0) {
+                    res.append(str);
                 }
-                strstk.pop();
-                int r=numstk.pop();
-                StringBuilder sb=new StringBuilder();
-                while(r-->0) sb.append(str);
-                strstk.push(sb.toString());
+            }
+            else {
+                res.append(ch);
+                i++;
             }
         }
-        StringBuilder ab=new StringBuilder();
-        while(!strstk.isEmpty()){
-            ab.insert(0,strstk.pop());
-        }
-        return ab.toString();
+
+        return res.toString();
     }
 }
 
